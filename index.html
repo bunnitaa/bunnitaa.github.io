@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bunnita Susan Yem | Portfolio</title>
+    <style>
+        :root {
+            --accent-pink: #d4a5a5;
+            --accent-hover: #e5baba;
+            --dark-bg: #2e2b33;
+            --card-bg: #35313a;
+            --text-white: #ffffff;
+            --text-dim: #b8b3be;
+            --nav-bg: rgba(46, 43, 51, 0.95);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-white);
+            line-height: 1.6;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: var(--nav-bg);
+            padding: 15px 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(212, 165, 165, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-weight: bold;
+            color: var(--accent-pink);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--accent-pink); }
+
+        /* --- HEADER --- */
+        header {
+            text-align: center;
+            padding: 140px 20px 80px;
+            background: linear-gradient(45deg, #4a3f4d 0%, #2e2b33 100%);
+        }
+
+        header h1 { font-size: 2.8rem; margin-bottom: 10px; letter-spacing: 2px; }
+        header p { color: var(--accent-pink); font-size: 1.1rem; font-weight: 500; }
+
+        /* --- CONTAINER & SHARED --- */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        
+        .section-title {
+            text-align: center;
+            margin: 60px auto 40px;
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--accent-pink);
+            display: table;
+            padding-bottom: 5px;
+        }
+
+        /* --- ABOUT & SKILLS --- */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: -40px;
+        }
+
+        @media (max-width: 768px) { .intro-grid { grid-template-columns: 1fr; } }
+
+        .about-card, .skills-card {
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            border: 1px solid rgba(212, 165, 165, 0.1);
+        }
+
+        .about-card h2, .skills-card h2 { color: var(--accent-pink); margin-bottom: 15px; }
+
+        .skill-tag {
+            display: inline-block;
+            background: rgba(212, 165, 165, 0.1);
+            color: var(--accent-pink);
+            padding: 5px 12px;
+            border-radius: 5px;
+            margin: 4px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(212, 165, 165, 0.2);
+        }
+
+        .cv-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 10px 30px;
+            background-color: var(--accent-pink);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .cv-btn:hover { background-color: var(--accent-hover); }
+
+        /* --- PROJECTS --- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .project-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 165, 165, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover { transform: translateY(-8px); }
+
+        .project-image {
+            width: 100%; height: 260px;
+            object-fit: contain;
+            background-color: rgba(0,0,0,0.2);
+            padding: 15px;
+            cursor: pointer;
+        }
+
+        .project-info { padding: 25px; }
+        .project-info h3 { color: var(--accent-pink); margin-bottom: 10px; }
+        .project-info p { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 20px; }
+
+        .btn-small {
+            display: inline-block;
+            padding: 7px 18px;
+            border: 1px solid var(--accent-pink);
+            color: var(--accent-pink);
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-small:hover { background: var(--accent-pink); color: #fff; }
+
+        /* --- LIGHTBOX --- */
+        #lightbox {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            justify-content: center; align-items: center;
+            cursor: zoom-out;
+        }
+
+        #lightbox img { max-width: 90%; max-height: 85%; border-radius: 10px; border: 2px solid var(--accent-pink); }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 80px 20px;
+            background: var(--card-bg);
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">BUNNITA.DEV</a>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <header>
+        <h1>Bunnita Susan Yem</h1>
+        <p>Software Developer | Mobile & Web Systems</p>
+    </header>
+
+    <div class="container">
+        <div class="intro-grid" id="about">
+            <div class="about-card">
+                <h2>About Me</h2>
+                <p>I am a Computer Science Technology student at LaSalle College specializing in high-performance application development. My approach combines rigorous logic with user-centric design to create seamless digital solutions.</p>
+                <p style="margin-top: 10px;">I thrive on solving complex architectural challenges and am constantly expanding my technical stack to build more efficient, scalable systems.</p>
+                <a href="resume.pdf" class="cv-btn" download="Bunnita_Susan_Yem_CV.pdf">Download My CV</a>
+            </div>
+
+            <div class="skills-card" id="skills">
+                <h2>Technical Skills</h2>
+                <div style="margin-bottom: 15px;">
+                    <strong style="display:block; margin-bottom:5px; font-size:0.9rem;">Mobile Development</strong>
+                    <span class="skill-tag">Swift (iOS)</span>
+                    <span class="skill-tag">Java (Android)</span>
+                    <span class="skill-tag">UIKit / SwiftUI</span>
+                    <span class="skill-tag">XML</span>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong style="display:block; margin-bottom:5px; font-size:0.9rem;">Web & Software</strong>
+                    <span class="skill-tag">C# (ASP.NET)</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">SQL / Databases</span>
+                    <span class="skill-tag">OOP</span>
+                </div>
+                <div>
+                    <strong style="display:block; margin-bottom:5px; font-size:0.9rem;">General Skills</strong>
+                    <span class="skill-tag">Agile / Scrum</span>
+                    <span class="skill-tag">Git / GitHub</span>
+                    <span class="skill-tag">FR / EN Bilingual</span>
+                    <span class="skill-tag">Problem Solving</span>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title" id="projects">Selected Projects</h2>
+        
+        <div class="project-grid">
+            <div class="project-card">
+                <img src="images/pic01.webp" class="project-image" alt="Recipe App">
+                <div class="project-info">
+                    <h3>Recipe Search App</h3>
+                    <p>Native iOS discovery platform utilizing advanced UIKit filtering and performance optimization.</p>
+                    <a href="https://github.com/bunnitaa/PrjRecipeAppIOS" class="btn-small" target="_blank">View GitHub</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="images/pic02.webp" class="project-image" alt="StayHealthy">
+                <div class="project-info">
+                    <h3>StayHealthy Tracker</h3>
+                    <p>Android health tracker engineered with Java and SQLite, focusing on secure data management.</p>
+                    <a href="https://github.com/bunnitaa/Stay-Healthy-Android-Project" class="btn-small" target="_blank">View GitHub</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="images/pic03.webp" class="project-image" alt="FoodPassport">
+                <div class="project-info">
+                    <h3>FoodPassport</h3>
+                    <p>Collaborative mobile project focusing on clean architecture and seamless API integration.</p>
+                    <a href="https://github.com/bunnitaa/FoodPassport" class="btn-small" target="_blank">View GitHub</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="images/pic04.png" class="project-image" alt="Kakuro Game">
+                <div class="project-info">
+                    <h3>Logic Puzzle Engine</h3>
+                    <p>Algorithmic game development project utilizing advanced version control and logic patterns.</p>
+                    <a href="https://github.com/bunnitaa/Kakuro-Project" class="btn-small" target="_blank">View GitHub</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="images/pic05.webp" class="project-image" alt="Cake Crumbs">
+                <div class="project-info">
+                    <h3>Web E-Commerce</h3>
+                    <p>Dynamic web interface featuring asynchronous shopping cart logic and responsive design.</p>
+                    <a href="https://github.com/bunnitaa/CakeCrumbsWebsite" class="btn-small" target="_blank">View GitHub</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="images/pic06.webp" class="project-image" alt="Map Navigator">
+                <div class="project-info">
+                    <h3>Map Systems Integration</h3>
+                    <p>iOS MapKit implementation focused on coordinate visualization and transit path rendering.</p>
+                    <span class="btn-small" style="opacity:0.5; cursor:default;">Core Framework</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <p>Montreal, QC | (438) 368-5958</p>
+        <p><a href="mailto:bunn1ta@proton.me" style="color:var(--accent-pink); text-decoration:none;">bunn1ta@proton.me</a></p>
+        <div style="margin-top: 25px;">
+            <a href="https://linkedin.com/in/bunnita-yem" style="color:var(--text-dim); margin:0 15px; text-decoration:none;" target="_blank">LinkedIn</a>
+            <a href="https://github.com/bunnitaa" style="color:var(--text-dim); margin:0 15px; text-decoration:none;" target="_blank">GitHub</a>
+        </div>
+    </footer>
+
+    <div id="lightbox" onclick="this.style.display='none'">
+        <img id="lightbox-img" src="">
+    </div>
+
+    <script>
+        const lb = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lightbox-img');
+        document.querySelectorAll('.project-image').forEach(img => {
+            img.onclick = () => {
+                lb.style.display = 'flex';
+                lbImg.src = img.src;
+            };
+        });
+    </script>
+</body>
+</html>
